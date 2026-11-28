@@ -330,7 +330,9 @@ static class BuildTiltBrush
             UnityOptions = GuiDevelopment
                 ? (BuildOptions.AllowDebugging | BuildOptions.Development | BuildOptions.CleanBuildCache)
                 : BuildOptions.None,
-            Description = "unity editor",
+            // Fork: custom label for menu builds. It names the app "Open Brush-(MBRxDajiasMemory)"
+            // and gives it its own app ID, so it installs beside the official Open Brush.
+            Description = "MBRxDajiasMemory",
         };
     }
 
