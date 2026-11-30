@@ -122,6 +122,12 @@ namespace Gsplat
         public float DepthPrepassAlphaCutoff = 1.1f;
         public bool DepthWritingEnabled =>
             DepthPrepassAlphaCutoff is >= 0f and <= 1f;
+        // Open Brush fork. Older assets without this field deserialize it as 0, which keeps
+        // the original behaviour, so no settings migration is needed.
+        [Tooltip(
+            "World units to push splat depth writes away from the camera. Content within this distance behind a splat surface is not hidden by it. 0 writes depth at the splat centre.")]
+        [Range(0f, 10f)]
+        public float DepthTolerance;
         [Range(1, 20)] public uint MaxRenderOrder;
         public bool DisplayBoundingBoxes;
 
@@ -188,6 +194,7 @@ namespace Gsplat
             SplatInstanceSize = 128;
             UploadBatchSize = 100000;
             DepthPrepassAlphaCutoff = 1.1f;
+            DepthTolerance = 0f;
             MaxRenderOrder = 1;
             DisplayBoundingBoxes = false;
             CameraTranslationRefreshTreshold = 0.2f;

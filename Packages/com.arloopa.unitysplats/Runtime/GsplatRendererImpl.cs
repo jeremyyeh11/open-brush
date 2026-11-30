@@ -51,6 +51,7 @@ namespace Gsplat
         static readonly int k_scaleFactor = Shader.PropertyToID("_ScaleFactor");
         static readonly int k_antialiased = Shader.PropertyToID("_Antialiased");
         static readonly int k_depthPrepassAlphaCutoff = Shader.PropertyToID("_DepthPrepassAlphaCutoff");
+        static readonly int k_depthTolerance = Shader.PropertyToID("_DepthTolerance");
         static readonly int k_sphereCenter = Shader.PropertyToID("_SphereCenter");
         static readonly int k_sphereRadius = Shader.PropertyToID("_SphereRadius");
         static readonly int k_maxObjectScale = Shader.PropertyToID("_MaxObjectScale");
@@ -669,6 +670,7 @@ namespace Gsplat
             ConfigureCommonProperties(transform, scaleFactor);
             m_propertyBlock.SetFloat(k_depthPrepassAlphaCutoff,
                 GsplatSettings.Instance.DepthPrepassAlphaCutoff);
+            m_propertyBlock.SetFloat(k_depthTolerance, GsplatSettings.Instance.DepthTolerance);
         }
 
         void ConfigureCommonProperties(Transform transform, float scaleFactor)

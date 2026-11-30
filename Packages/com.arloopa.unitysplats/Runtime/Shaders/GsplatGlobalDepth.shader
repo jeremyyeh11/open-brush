@@ -29,6 +29,7 @@ Shader "Gsplat/GlobalDepthOnly"
 
             int _SplatInstanceSize;
             float _DepthPrepassAlphaCutoff;
+            float _DepthTolerance;
 
             #include "GsplatSparkGlobal.hlsl"
 
@@ -78,6 +79,7 @@ Shader "Gsplat/GlobalDepthOnly"
 
                 ClipCorner(corner, color.a);
                 o.vertex = center.proj + float4(corner.offset.x, _ProjectionParams.x * corner.offset.y, 0, 0);
+                o.vertex.z = GsplatToleranceClipZ(center, _DepthTolerance);
                 o.alpha = color.a;
                 o.uv = corner.uv;
                 o.rendererId = source.rendererId;

@@ -66,6 +66,20 @@ bool InitCenter(float4x4 modelView, float3 modelCenter, out SplatCenter center)
     return true;
 }
 
+// Open Brush fork: clip-space depth for the splat depth pass, pushed `tolerance` world
+// units further from the camera along the view ray. Content within that distance behind
+// a splat surface (such as brush strokes painted on it) is then not hidden by the splat.
+// Screen position is unchanged; only the written depth moves.
+float GsplatToleranceClipZ(SplatCenter center, float tolerance)
+{
+    if (tolerance <= 0.0)
+        return center.proj.z;
+    float dist = max(length(center.view), 1e-4);
+    float4 pushed = mul(UNITY_MATRIX_P, float4(center.view * (1.0 + tolerance / dist), 1.0));
+    float z = pushed.z / pushed.w * center.proj.w;
+    return clamp(z, -abs(center.proj.w), abs(center.proj.w));
+}
+
 float3x3 QuatToMat3(float4 R)
 {
     float4 R2 = R + R;
