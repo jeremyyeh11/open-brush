@@ -130,6 +130,7 @@ namespace Gsplat
         static readonly int k_totalSplatCount = Shader.PropertyToID("_TotalSplatCount");
         static readonly int k_splatInstanceSize = Shader.PropertyToID("_SplatInstanceSize");
         static readonly int k_depthPrepassAlphaCutoff = Shader.PropertyToID("_DepthPrepassAlphaCutoff");
+        static readonly int k_depthTolerance = Shader.PropertyToID("_DepthTolerance");
 
         public void InitGlobal(GsplatGlobalMaterial globalMaterial)
         {
@@ -576,6 +577,7 @@ namespace Gsplat
             m_globalPropertyBlock.SetInteger(k_splatInstanceSize, (int)GsplatSettings.Instance.SplatInstanceSize);
             m_globalPropertyBlock.SetFloat(k_depthPrepassAlphaCutoff,
                 GsplatSettings.Instance.DepthPrepassAlphaCutoff);
+            m_globalPropertyBlock.SetFloat(k_depthTolerance, GsplatSettings.Instance.DepthTolerance);
 
             if (m_globalSHBands >= 1)
                 m_globalPropertyBlock.SetBuffer(k_globalSH1Buffer, m_globalSH1Buffer);

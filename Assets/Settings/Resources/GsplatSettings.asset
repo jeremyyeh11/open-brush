@@ -18,7 +18,8 @@ MonoBehaviour:
   EnableGlobalSort: 1
   SplatInstanceSize: 128
   UploadBatchSize: 100000
-  DepthPrepassAlphaCutoff: 0.01
+  DepthPrepassAlphaCutoff: 0.5
+  DepthTolerance: 0.5
   MaxRenderOrder: 1
   DisplayBoundingBoxes: 0
   CameraTranslationRefreshTreshold: 0.2

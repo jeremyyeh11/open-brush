@@ -31,6 +31,7 @@ namespace Gsplat.Editor
             EditorGUILayout.PropertyField(m_gsplatSettings.FindProperty(nameof(GsplatSettings.UploadBatchSize)));
             EditorGUILayout.PropertyField(
                 m_gsplatSettings.FindProperty(nameof(GsplatSettings.DepthPrepassAlphaCutoff)));
+            EditorGUILayout.PropertyField(m_gsplatSettings.FindProperty(nameof(GsplatSettings.DepthTolerance)));
             EditorGUILayout.PropertyField(m_gsplatSettings.FindProperty(nameof(GsplatSettings.MaxRenderOrder)));
             EditorGUILayout.PropertyField(
                 m_gsplatSettings.FindProperty(nameof(GsplatSettings.CameraTranslationRefreshTreshold)));

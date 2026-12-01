@@ -46,6 +46,7 @@ Shader "Gsplat/DepthOnly"
             float4x4 _MATRIX_M;
             float _ScaleFactor;
             float _DepthPrepassAlphaCutoff;
+            float _DepthTolerance;
             int _Antialiased;
 
             #ifdef GSPLAT_VERTEX_TEXTURES
@@ -122,6 +123,7 @@ Shader "Gsplat/DepthOnly"
 
                 ClipCorner(corner, color.a);
                 o.vertex = center.proj + float4(corner.offset.x, _ProjectionParams.x * corner.offset.y, 0, 0);
+                o.vertex.z = GsplatToleranceClipZ(center, _DepthTolerance);
                 o.alpha = color.a;
                 o.uv = corner.uv;
                 return o;

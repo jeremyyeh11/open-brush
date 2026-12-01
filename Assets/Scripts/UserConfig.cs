@@ -107,6 +107,8 @@ namespace TiltBrush
             // User-facing frame interval: 1 sorts every frame, 2 every other frame.
             public int? SortEveryNFrames;
             public float? DepthPrepassAlphaCutoff;
+            // Real-world metres; converted to Unity units (decimetres) when applied.
+            public float? DepthToleranceMeters;
             public float? CameraTranslationRefreshThreshold;
             public float? CameraRotationRefreshThreshold;
             public bool? EnableGlobalSort;
@@ -142,6 +144,11 @@ namespace TiltBrush
                 if (DepthPrepassAlphaCutoff.HasValue)
                 {
                     settings.DepthPrepassAlphaCutoff = ClampFinite(DepthPrepassAlphaCutoff.Value, 0, 1.1f);
+                }
+                if (DepthToleranceMeters.HasValue)
+                {
+                    settings.DepthTolerance =
+                        ClampFinite(DepthToleranceMeters.Value, 0, 1) * App.METERS_TO_UNITS;
                 }
                 if (CameraTranslationRefreshThreshold.HasValue)
                 {

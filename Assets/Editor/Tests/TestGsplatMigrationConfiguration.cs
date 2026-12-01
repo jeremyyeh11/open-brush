@@ -40,7 +40,10 @@ namespace TiltBrush
             Assert.AreEqual(2, settings.Materials.Length);
             Assert.IsTrue(settings.Materials.All(material => material != null));
             Assert.IsTrue(settings.EnableGlobalSort);
-            Assert.AreEqual(0.01f, settings.DepthPrepassAlphaCutoff);
+            // Fork: only splats at least half opaque write depth, pushed 5 cm (0.5 units) back,
+            // so brush strokes painted on or near a splat surface are not hidden by it.
+            Assert.AreEqual(0.5f, settings.DepthPrepassAlphaCutoff);
+            Assert.AreEqual(0.5f, settings.DepthTolerance);
             Assert.AreEqual(1u, settings.MaxRenderOrder);
             Assert.AreEqual("1.7.0", settings.Version.ToString());
         }
